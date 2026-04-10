@@ -34,7 +34,7 @@ const steps = [
 
 const Process = () => {
     return (
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#fdf7f9] via-[#f8eef2] to-[#fdf7f9] py-24">
+        <section id="process" className="relative overflow-hidden bg-gradient-to-br from-[#fdf7f9] via-[#f8eef2] to-[#fdf7f9] py-24">
 
             {/* Ambient Glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#9c2142]/20 blur-[140px] rounded-full"></div>

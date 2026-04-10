@@ -1,9 +1,12 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { FaHeart, FaPlus } from 'react-icons/fa'
+import { useShop } from "../../context/ShopContext";
 
-const Cards = ({ image, name, price }) => {
+const Cards = ({ id, image, name, price }) => {
 
-    const [liked, setLiked] = useState(false);
+    const { addToCart, toggleWishlist, wishlist } = useShop();
+
+    const isLiked = wishlist.some(item => item.id === id);
 
     return (
         <div className='group cursor-pointer'>
@@ -11,17 +14,20 @@ const Cards = ({ image, name, price }) => {
             {/* Image */}
             <div className='relative overflow-hidden bg-zinc-50'>
 
-                {/* ❤️ Heart Icon */}
+                {/* ❤️ Wishlist */}
                 <button
-                    onClick={() => setLiked(!liked)}
-                    className='absolute top-3 left-3 z-10 text-xl transition-all duration-300'
+                    onClick={() => toggleWishlist({ id, image, name, price })}
+                    className='absolute top-3 left-3 z-10 text-xl'
                 >
-                    <FaHeart className={`${liked ? 'text-red-500' : 'text-zinc-300'} hover:scale-110`} />
+                    <FaHeart className={`${isLiked ? 'text-red-500' : 'text-zinc-300'} hover:scale-110`} />
                 </button>
 
-                {/* ➕ Add Button */}
+                {/* 🛒 Add to Cart */}
                 <div className='absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition'>
-                    <button className='bg-[#9c2142] text-white p-2 rounded-full shadow-md'>
+                    <button
+                        onClick={() => addToCart({ id, image, name, price })}
+                        className='bg-[#9c2142] text-white p-2 rounded-full shadow-md'
+                    >
                         <FaPlus />
                     </button>
                 </div>
