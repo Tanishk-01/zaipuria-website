@@ -1,22 +1,30 @@
 import React from 'react'
 import { FaHeart, FaPlus } from 'react-icons/fa'
 import { useShop } from "../../context/ShopContext";
+import { useNavigate } from "react-router-dom";
 
 const Cards = ({ id, image, name, price }) => {
 
     const { addToCart, toggleWishlist, wishlist } = useShop();
+    const navigate = useNavigate();
 
     const isLiked = wishlist.some(item => item.id === id);
 
     return (
-        <div className='group cursor-pointer'>
+        <div 
+            onClick={() => navigate(`/product/${id}`)}   // 🔥 NAVIGATION
+            className='group cursor-pointer'
+        >
 
             {/* Image */}
             <div className='relative overflow-hidden bg-zinc-50'>
 
                 {/* ❤️ Wishlist */}
                 <button
-                    onClick={() => toggleWishlist({ id, image, name, price })}
+                    onClick={(e) => {
+                        e.stopPropagation();   // 🔥 PREVENT NAVIGATION
+                        toggleWishlist({ id, image, name, price });
+                    }}
                     className='absolute top-3 left-3 z-10 text-xl'
                 >
                     <FaHeart className={`${isLiked ? 'text-red-500' : 'text-zinc-300'} hover:scale-110`} />
@@ -25,7 +33,10 @@ const Cards = ({ id, image, name, price }) => {
                 {/* 🛒 Add to Cart */}
                 <div className='absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition'>
                     <button
-                        onClick={() => addToCart({ id, image, name, price })}
+                        onClick={(e) => {
+                            e.stopPropagation();   // 🔥 PREVENT NAVIGATION
+                            addToCart({ id, image, name, price });
+                        }}
                         className='bg-[#9c2142] text-white p-2 rounded-full shadow-md'
                     >
                         <FaPlus />
@@ -46,7 +57,7 @@ const Cards = ({ id, image, name, price }) => {
             {/* Content */}
             <div className='mt-3 flex justify-between items-start'>
                 <div>
-                    <h3 className='text-sm md:text-base font-medium text-zinc-900 leading-tight'>
+                    <h3 className='text-sm md:text-base font-medium text-zinc-900 leading-tight line-clamp-2'>
                         {name}
                     </h3>
                     <p className='text-sm text-zinc-500 mt-1'>

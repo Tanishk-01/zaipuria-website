@@ -22,21 +22,21 @@ export const ShopProvider = ({ children }) => {
   }, [cart, wishlist]);
 
   // 🛒 Add to Cart
-  const addToCart = (product) => {
-    setCart((prev) => {
-      const exists = prev.find(item => item.id === product.id);
+  const addToCart = (newItem) => {
+  setCart((prev) => {
+    const existing = prev.find((item) => item.id === newItem.id);
 
-      if (exists) {
-        return prev.map(item =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
+    if (existing) {
+      return prev.map((item) =>
+        item.id === newItem.id
+          ? { ...item, quantity: item.quantity + newItem.quantity }
+          : item
+      );
+    }
 
-      return [...prev, { ...product, quantity: 1 }];
-    });
-  };
+    return [...prev, { ...newItem }];
+  });
+};
 
   // Increase quantity
   const increaseQty = (id) => {

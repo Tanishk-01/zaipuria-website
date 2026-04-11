@@ -10,6 +10,7 @@ import Layout from './components/Layout/Layout';
 import Cart from './components/Cart/Cart';
 import About from './components/About/About';
 import Contact from './components/Contact/Contact';
+import ProductDetail from "./pages/ProductDetail";
 
 
 const App = () => {
@@ -54,6 +55,10 @@ const App = () => {
         {
           path: "/contact",
           element: <Contact />
+        },
+        {
+          path: "/product/:id",
+          element: <ProductDetail />
         }
 
       ]
@@ -62,8 +67,8 @@ const App = () => {
   ]);
 
 
-  return (  
-      <RouterProvider router={router} />
+  return (
+    <RouterProvider router={router} />
   );
 }
 
