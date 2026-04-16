@@ -3,21 +3,22 @@ import { GoHeartFill } from "react-icons/go";
 import { HiMiniShoppingBag } from "react-icons/hi2";
 import { IoSearch } from "react-icons/io5";
 import { TbMenu2 } from "react-icons/tb";
-import './Navbar.css'
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useShop } from "../../context/ShopContext";
 
 const Navbar = () => {
 
     const [showMenu, setShowMenu] = useState(false);
     const [isScroll, setIsScroll] = useState(false);
+    const location = useLocation();
 
-    // 🔥 Context data
     const { cart, wishlist } = useShop();
 
     const toggleMenu = () => {
         setShowMenu(!showMenu);
-    }
+    };
+
+    const isActive = (path) => location.pathname === path;
 
     useEffect(() => {
         const handleScroll = () => {
@@ -25,7 +26,7 @@ const Navbar = () => {
         }
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+    }, []);
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -35,63 +36,88 @@ const Navbar = () => {
     };
 
     return (
-        <div>
+        <>
             <header className={`bg-[#7A0F2C]/95 backdrop-blur-md border-b border-[#FFD700]/20 fixed top-0 right-0 left-0 z-40 ${isScroll ? 'shadow-lg' : ''}`}>
 
-                <nav className='max-w-[1400px] mx-auto md:h-[10vh] h-[8vh] text-[#F5E6DA] px-10 flex justify-between items-center '>
+                <nav className='max-w-[1400px] mx-auto md:h-[10vh] h-[8vh] text-white px-6 md:px-10 flex justify-between items-center'>
 
-                    {/* Logo */}
+                    {/* LOGO */}
                     <Link to="/" onClick={scrollToTop} className='navbar-logo flex items-center gap-2 group'>
-                        <img src="/03.png" alt="Logo" className='h-10 w-auto' />
+                        <img
+                            src="/03.png"
+                            alt="Logo"
+                            className="h-12 md:h-14 w-auto object-contain"
+                        />
                     </Link>
 
-                    {/* Desktop Menu */}
-                    <ul className='md:flex items-center gap-x-12 text-sm tracking-wider hidden'>
+                    {/* DESKTOP MENU */}
+                    <ul className='hidden md:flex items-center gap-x-12 text-sm tracking-wider'>
 
+                        {/* HOME */}
                         <li className='relative'>
-                            <Link to="/" onClick={scrollToTop} className='text-l text-[#FFD700] font-semibold'>
+                            <Link
+                                to="/"
+                                onClick={scrollToTop}
+                                className={`hover:text-[#FFD700] font-semibold ${isActive("/") ? "text-[#FFD700]" : "text-white"}`}
+                            >
                                 Home
                             </Link>
-                            <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                            {isActive("/") && (
+                                <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                            )}
                         </li>
 
-                        <li className='relative group'>
-                            <Link to="/about" className='font-semibold hover:text-[#FFD700]'>
+                        {/* ABOUT */}
+                        <li className='relative'>
+                            <Link
+                                to="/about"
+                                className={`hover:text-[#FFD700] font-semibold ${isActive("/about") ? "text-[#FFD700]" : "text-white"}`}
+                            >
                                 About Us
                             </Link>
+                            {isActive("/about") && (
+                                <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                            )}
                         </li>
 
-                        <li className='relative group'>
-                            <a href="/#process" className='font-semibold hover:text-[#FFD700]'>
+                        {/* PROCESS */}
+                        <li>
+                            <a href="/#process" className='font-semibold text-white hover:text-[#FFD700]'>
                                 Process
                             </a>
                         </li>
 
-                        <li className='relative group'>
-                            <Link to="/contact" className='font-semibold hover:text-[#FFD700]'>
+                        {/* CONTACT */}
+                        <li className='relative'>
+                            <Link
+                                to="/contact"
+                                className={`hover:text-[#FFD700] font-semibold ${isActive("/contact") ? "text-[#FFD700]" : "text-white"}`}
+                            >
                                 Contact Us
                             </Link>
+                            {isActive("/contact") && (
+                                <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                            )}
                         </li>
 
                     </ul>
 
-                    {/* nav Action */}
-                    <div className='flex items-center gap-x-6'>
+                    {/* RIGHT SIDE */}
+                    <div className='flex items-center gap-x-5'>
 
-                        {/* Search */}
-                        <div className="md:flex items-center bg-[#F5E6DA]/10 backdrop-blur-md border border-[#FFD700]/20 rounded-full px-4 py-2 w-[260px] transition-all duration-300 hover:border-[#FFD700]/60 hover:bg-[#F5E6DA]/20 hover:shadow-[0_0_10px_rgba(255,215,0,0.2)] focus-within:border-[#FFD700] hidden">
+                        {/* SEARCH DESKTOP */}
+                        <div className="hidden md:flex items-center bg-[#F5E6DA]/10 border border-[#FFD700]/20 rounded-full px-4 py-2 w-[260px]">
                             <input
                                 type="text"
                                 placeholder="Search products..."
-                                className="bg-transparent outline-none text-sm text-[#F5E6DA] placeholder:text-[#F5E6DA]/60 w-full"
+                                className="bg-transparent outline-none text-sm text-white placeholder-white/60 w-full"
                             />
-                            <IoSearch className="text-[#FFD700] text-lg mr-2" />
+                            <IoSearch className="text-[#FFD700]" />
                         </div>
 
-                        {/* ❤️ Wishlist */}
+                        {/* WISHLIST */}
                         <div className='relative text-xl hover:text-[#FFD700] transition cursor-pointer'>
                             <GoHeartFill />
-
                             {wishlist.length > 0 && (
                                 <span className='absolute -top-2 -right-2 bg-[#FFD700] text-black text-[10px] px-1.5 py-[1px] rounded-full font-semibold'>
                                     {wishlist.length}
@@ -99,10 +125,9 @@ const Navbar = () => {
                             )}
                         </div>
 
-                        {/* 🛒 Cart */}
+                        {/* CART */}
                         <Link to="/cart" className='relative text-xl hover:text-[#FFD700] transition cursor-pointer'>
                             <HiMiniShoppingBag />
-
                             {cart.length > 0 && (
                                 <span className='absolute -top-2 -right-2 bg-[#FFD700] text-black text-[10px] px-1.5 py-[1px] rounded-full font-semibold'>
                                     {cart.length}
@@ -110,47 +135,100 @@ const Navbar = () => {
                             )}
                         </Link>
 
-                        {/* Mobile Menu Button */}
-                        <button className='text-xl hover:text-[#FFD700] md:hidden' onClick={toggleMenu}>
+                        {/* MOBILE MENU BUTTON */}
+                        <button className='text-xl md:hidden' onClick={toggleMenu}>
                             <TbMenu2 />
                         </button>
 
                     </div>
 
-                    {/* Mobile Menu */}
-                    <ul className={`bg-[#7A0F2C]/70 backdrop-blur-xl md:hidden flex flex-col gap-y-10 p-10 absolute top-16 -right-full transition-all duration-500 ${showMenu ? 'right-0' : ""}`}>
-
-                        <li className='relative'>
-                            <Link to="/" className='text-l text-[#FFD700] font-semibold'>
-                                Home
-                            </Link>
-                            <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
-                        </li>
-
-                        {["About Us", "Process", "Contact Us"].map((item, index) => (
-                            <li key={index} className='relative group'>
-                                <a href="#" className='text-l font-semibold hover:text-[#FFD700] transition duration-300'>
-                                    {item}
-                                </a>
-                                <span className='absolute left-0 -bottom-1 w-0 h-[1px] bg-[#FFD700] transition-all duration-300 group-hover:w-full'></span>
-                            </li>
-                        ))}
-
-                        <li className="flex items-center bg-[#F5E6DA]/10 backdrop-blur-md border border-[#FFD700]/20 rounded-full px-4 py-2 w-[260px]">
-                            <input
-                                type="text"
-                                placeholder="Search products..."
-                                className="bg-transparent outline-none text-sm text-[#F5E6DA] placeholder:text-[#F5E6DA]/60 w-full"
-                            />
-                            <IoSearch className="text-[#FFD700] text-lg mr-2" />
-                        </li>
-
-                    </ul>
-
                 </nav>
             </header>
-        </div>
+
+            {/* 🔥 OVERLAY */}
+            {showMenu && (
+                <div
+                    className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30"
+                    onClick={() => setShowMenu(false)}
+                />
+            )}
+
+            {/* 🔥 MOBILE MENU */}
+            <div
+                className={`fixed top-0 right-0 h-full w-[75%] max-w-[300px] bg-[#7A0F2C] z-40 flex flex-col gap-y-8 p-8 transform transition-transform duration-300 ${showMenu ? "translate-x-0" : "translate-x-full"
+                    }`}
+            >
+
+                {/* LINKS */}
+                <ul className="flex flex-col gap-8">
+
+                    <li className='relative'>
+                        <Link
+                            to="/"
+                            onClick={() => {
+                                scrollToTop();
+                                setShowMenu(false);
+                            }}
+                            className={`font-semibold text-lg ${isActive("/") ? "text-[#FFD700]" : "text-white"}`}
+                        >
+                            Home
+                        </Link>
+                        {isActive("/") && (
+                            <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                        )}
+                    </li>
+
+                    <li className='relative'>
+                        <Link
+                            to="/about"
+                            onClick={() => setShowMenu(false)}
+                            className={`font-semibold text-lg ${isActive("/about") ? "text-[#FFD700]" : "text-white"}`}
+                        >
+                            About Us
+                        </Link>
+                        {isActive("/about") && (
+                            <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                        )}
+                    </li>
+
+                    <li>
+                        <a
+                            href="/#process"
+                            onClick={() => setShowMenu(false)}
+                            className='font-semibold text-lg text-white hover:text-[#FFD700]'
+                        >
+                            Process
+                        </a>
+                    </li>
+
+                    <li className='relative'>
+                        <Link
+                            to="/contact"
+                            onClick={() => setShowMenu(false)}
+                            className={`font-semibold text-lg ${isActive("/contact") ? "text-[#FFD700]" : "text-white"}`}
+                        >
+                            Contact Us
+                        </Link>
+                        {isActive("/contact") && (
+                            <span className='absolute left-0 -bottom-1 w-full h-[1px] bg-[#FFD700]'></span>
+                        )}
+                    </li>
+
+                </ul>
+
+                {/* SEARCH */}
+                <div className="flex items-center bg-[#F5E6DA]/10 border border-[#FFD700]/20 rounded-full px-4 py-2">
+                    <input
+                        type="text"
+                        placeholder="Search products..."
+                        className="bg-transparent outline-none text-sm text-white placeholder-white/60 w-full"
+                    />
+                    <IoSearch className="text-[#FFD700]" />
+                </div>
+
+            </div>
+        </>
     )
 }
 
-export default Navbar
+export default Navbar;

@@ -29,38 +29,42 @@ export const ShopProvider = ({ children }) => {
     if (existing) {
       return prev.map((item) =>
         item.id === newItem.id
-          ? { ...item, quantity: item.quantity + newItem.quantity }
+          ? { ...item, quantity: item.quantity + (newItem.quantity || 1) }
           : item
       );
     }
 
-    return [...prev, { ...newItem }];
+    return [
+      ...prev,
+      {
+        ...newItem,
+        quantity: newItem.quantity || 1, // ✅ ALWAYS SAFE
+      },
+    ];
   });
 };
 
   // Increase quantity
-  const increaseQty = (id) => {
-    setCart(prev =>
-      prev.map(item =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
-    );
-  };
+const increaseQty = (id) => {
+  setCart(prev =>
+    prev.map(item =>
+      item.id === id
+        ? { ...item, quantity: (item.quantity || 1) + 1 }
+        : item
+    )
+  );
+};
 
   // Decrease quantity
   const decreaseQty = (id) => {
-    setCart(prev =>
-      prev
-        .map(item =>
-          item.id === id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
-        )
-        .filter(item => item.quantity > 0) // remove if 0
-    );
-  };
+  setCart(prev =>
+    prev.map(item =>
+      item.id === id
+        ? { ...item, quantity: Math.max(1, item.quantity - 1) } // ✅ never below 1
+        : item
+    )
+  );
+};
 
   // ❌ Remove from Cart
   const removeFromCart = (id) => {

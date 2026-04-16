@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import products from "../components/ProductList/ProductList";
 import { useShop } from "../context/ShopContext";
 import Cards from "../components/Cards/Cards";
-
+import toast from "react-hot-toast";
 import {
     FaHeart,
     FaShieldAlt,
@@ -22,7 +22,7 @@ const ProductDetail = () => {
 
     const isLiked = wishlist.some((item) => item.id === product?.id);
 
-    // ✅ FIX: Reset state when product changes (VERY IMPORTANT)
+    // ✅ Reset quantity when product changes
     useEffect(() => {
         setQuantity(1);
     }, [id]);
@@ -35,15 +35,32 @@ const ProductDetail = () => {
     const [recommended, setRecommended] = useState([]);
 
     useEffect(() => {
-        if (!product) return;
-
         const filtered = products.filter((p) => p.id !== product.id);
-
         const shuffled = [...filtered].sort(() => 0.5 - Math.random());
-
         setRecommended(shuffled.slice(0, 3));
-
     }, [product]);
+
+    // ✅ FIXED ADD TO CART WITH TOAST
+    const handleAddToCart = () => {
+        addToCart({
+            ...product,
+            quantity,
+        });
+
+        toast.success("Added to cart 🛒", {
+            id: "cart-toast", // prevent spam
+            style: {
+                background: "#7A0F2C",
+                color: "#fff",
+                borderRadius: "10px",
+                padding: "10px 16px",
+            },
+            iconTheme: {
+                primary: "#FFD700",
+                secondary: "#7A0F2C",
+            },
+        });
+    };
 
     return (
         <div className="bg-gradient-to-br from-[#fdf7f9] via-[#f8eef2] to-[#fdf7f9] min-h-screen pt-28 pb-16 px-4 sm:px-6">
@@ -93,7 +110,13 @@ const ProductDetail = () => {
                         <div className="flex items-center gap-4 mt-6">
                             <button
                                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                                className="w-9 h-9 flex items-center justify-center rounded-full bg-[#9c2142]/10 text-[#9c2142] hover:bg-[#9c2142] hover:text-white transition"
+                                disabled={quantity === 1}
+                                className={`w-9 h-9 flex items-center justify-center rounded-full transition active:scale-90
+    ${quantity === 1
+                                        ? "bg-zinc-200 text-zinc-400 cursor-not-allowed"
+                                        : "bg-[#9c2142]/10 text-[#9c2142] hover:bg-[#9c2142] hover:text-white"
+                                    }
+  `}
                             >
                                 -
                             </button>
@@ -102,7 +125,7 @@ const ProductDetail = () => {
 
                             <button
                                 onClick={() => setQuantity((q) => q + 1)}
-                                className="w-9 h-9 flex items-center justify-center rounded-full bg-[#9c2142]/10 text-[#9c2142] hover:bg-[#9c2142] hover:text-white transition"
+                                className="w-9 h-9 flex items-center justify-center rounded-full bg-[#9c2142]/10 text-[#9c2142] hover:bg-[#9c2142] hover:text-white transition active:scale-90"
                             >
                                 +
                             </button>
@@ -112,13 +135,8 @@ const ProductDetail = () => {
                         <div className="flex items-center gap-4 mt-6">
 
                             <button
-                                onClick={() =>
-                                    addToCart({
-                                        ...product,
-                                        quantity, // ✅ FIXED
-                                    })
-                                }
-                                className="flex-1 py-3 rounded-full bg-[#9c2142] text-white font-medium shadow-md hover:shadow-lg hover:brightness-110 transition"
+                                onClick={handleAddToCart} // ✅ FIXED HERE
+                                className="flex-1 py-3 rounded-full bg-[#9c2142] text-white font-medium shadow-md hover:shadow-lg hover:brightness-110 active:scale-95 transition"
                             >
                                 Add to Cart
                             </button>

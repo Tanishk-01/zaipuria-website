@@ -35,7 +35,7 @@ const Cards = ({ id, image, name, price }) => {
                     <button
                         onClick={(e) => {
                             e.stopPropagation();   // 🔥 PREVENT NAVIGATION
-                            addToCart({ id, image, name, price });
+                            addToCart({ id, image, name, price, quantity: 1 });
                         }}
                         className='bg-[#9c2142] text-white p-2 rounded-full shadow-md'
                     >

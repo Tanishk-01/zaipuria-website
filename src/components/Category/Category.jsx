@@ -4,40 +4,60 @@ import JwelleryCat from "../../assets/necklace2.jpg"
 import SuitsCat from "../../assets/suit5.jpg"
 import BagsCat from "../../assets/bag2.jpg"
 import FootwearCat from "../../assets/shoe4.jpg"
-import { path } from 'framer-motion/client'
 import { Link } from 'react-router-dom'
 
 const Category = () => {
 
     const renderCards = category.map(card => {
-        return (
-            <div key={card.id} className='group cursor-pointer'>
+    return (
+        <Link to={card.path} key={card.id}>
+            <div className='group cursor-pointer'>
 
                 {/* Image */}
-                <div className='relative overflow-hidden'>
+                <div className='relative overflow-hidden rounded-xl'>
+
                     <img
                         src={card.image}
                         alt={card.title}
-                        className='w-full h-[260px] md:h-[380px] object-cover transition-transform duration-700 group-hover:scale-105'
+                        className='
+                            w-full h-[260px] md:h-[380px] object-cover
+                            transition duration-700
+                            group-hover:scale-105
+                        '
                     />
 
-                    {/* Subtle overlay on hover */}
-                    <div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-500'></div>
+                    {/* Soft overlay */}
+                    <div className='
+                        absolute inset-0 
+                        bg-black/0 group-hover:bg-black/20
+                        transition duration-500
+                    '></div>
+
                 </div>
 
                 {/* Content */}
-                <div className='mt-3 flex items-center justify-between'>
-                    <h3 className='text-sm md:text-base font-medium tracking-wide text-zinc-900'>
+                <div className='mt-3 flex items-center justify-between px-1'>
+
+                    <h3 className='text-sm md:text-base font-medium text-zinc-900 tracking-wide'>
                         {card.title}
                     </h3>
 
-                    <Link to={card.path} className='text-xs md:text-sm text-zinc-500 group-hover:translate-x-1 transition-all duration-300'>
+                    <span className='
+                        text-xs md:text-sm text-zinc-500
+                        transition-all duration-300
+                        group-hover:text-[#7A0F2C]
+                        group-hover:translate-x-1
+                        group-hover:font-medium
+                    '>
                         Shop →
-                    </Link>
+                    </span>
+
                 </div>
+
             </div>
-        )
-    })
+        </Link>
+    )
+})
 
     return (
         <section className='bg-white'>

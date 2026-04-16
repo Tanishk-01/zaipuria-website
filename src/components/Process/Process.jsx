@@ -53,58 +53,66 @@ const Process = () => {
                     <div className="hidden md:block absolute left-1/2 top-0 h-full w-[2px] bg-gradient-to-b from-transparent via-zinc-300 to-transparent"></div>
 
                     {steps.map((item, index) => (
-                        <motion.div
-                            key={item.id}
-                            initial={{ opacity: 0, y: 80 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: index * 0.2 }}
-                            viewport={{ once: true }}
-                            className={`relative flex flex-col md:flex-row items-center md:items-start mb-20 ${
-                                index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                            }`}
-                        >
+  <motion.div
+    key={item.id}
+    initial={{ opacity: 0, y: 80 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6, delay: index * 0.2 }}
+    viewport={{ once: true }}
+    className={`relative flex flex-col md:flex-row items-center mb-20 ${
+      index % 2 === 0 ? "md:flex-row-reverse" : ""
+    }`}
+  >
 
-                            {/* Content */}
-                            <div className="w-full md:w-1/2 px-4">
+    {/* 🟡 CARD */}
+    <div className="w-full md:w-1/2 px-4">
 
-                                <div className="p-6 rounded-2xl 
-                                    bg-white/40 backdrop-blur-xl border border-white/30 
-                                    shadow-[0_10px_40px_rgba(0,0,0,0.05)]
-                                    hover:shadow-[0_20px_60px_rgba(156,33,66,0.25)]
-                                    transition-all duration-500
-                                    hover:-translate-y-2">
+      <div className="
+        relative p-6 md:p-8 rounded-2xl 
+        bg-white/50 backdrop-blur-xl border border-white/40 
+        shadow-[0_10px_40px_rgba(0,0,0,0.05)]
+        hover:shadow-[0_20px_60px_rgba(156,33,66,0.25)]
+        transition-all duration-500
+        hover:-translate-y-2
+      ">
 
-                                    {/* Icon */}
-                                    <div className="w-12 h-12 flex items-center justify-center rounded-full 
-                                        bg-[#9c2142]/10 text-[#9c2142] text-xl mb-4
-                                        hover:bg-[#9c2142] hover:text-white transition-all duration-300">
-                                        {item.icon}
-                                    </div>
+        {/* 🔢 NUMBER INSIDE */}
+        <div className="
+          absolute right-4
+           w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[#9c2142]/10 text-[#9c2142] text-xl mb-4
+        ">
+          {String(item.id)}
+        </div>
 
-                                    {/* Title */}
-                                    <h3 className="text-xl font-semibold text-zinc-800">
-                                        {item.title}
-                                    </h3>
+        {/* ICON */}
+        <div className="
+          w-12 h-12 flex items-center justify-center rounded-full 
+          bg-[#9c2142]/10 text-[#9c2142] text-xl mb-4
+        ">
+          {item.icon}
+        </div>
 
-                                    {/* Text */}
-                                    <p className="text-zinc-600 mt-2 leading-relaxed">
-                                        {item.para}
-                                    </p>
-                                </div>
-                            </div>
+        {/* TITLE */}
+        <h3 className="text-xl font-semibold text-zinc-800">
+          {item.title}
+        </h3>
 
-                            {/* Center Node */}
-                            <div className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full 
-                                bg-white border border-zinc-200 shadow-lg text-zinc-800 font-semibold
-                                my-6 md:my-0">
-                                {item.id}
-                            </div>
+        {/* TEXT */}
+        <p className="text-zinc-600 mt-2 leading-relaxed">
+          {item.para}
+        </p>
 
-                            {/* Empty space for alignment */}
-                            <div className="hidden md:block w-1/2"></div>
+      </div>
 
-                        </motion.div>
-                    ))}
+    </div>
+
+    {/* 🟡 CENTER LINE ONLY (NO NUMBER) */}
+    <div className="hidden md:block absolute left-1/2 top-0 h-full w-[2px] 
+      bg-gradient-to-b from-transparent via-zinc-300 to-transparent"></div>
+
+  </motion.div>
+))}
 
                 </div>
             </div>
